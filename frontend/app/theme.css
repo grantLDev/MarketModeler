@@ -1,0 +1,436 @@
+/* ==========================================================================
+   Market Modeler — design system
+   --------------------------------------------------------------------------
+   Every colour, size, weight and timing in the app comes from this file.
+   Components reference tokens only; no component defines its own palette.
+
+   Direction: a trading terminal with the gravity of a legal instrument.
+   Near-black warm grounds, aged-metal accents (gold, bronze, crimson,
+   verdigris) used as punctuation rather than decoration, hairline rules, and
+   zero rounded corners anywhere.
+
+   Type carries the personality:
+     - Bodoni Moda   high-contrast serif, severe. Headers and the wordmark.
+     - JetBrains Mono  every number, ticker, label and table cell.
+     - Inter         prose only, where reading length justifies it.
+   ========================================================================== */
+
+@import '@fontsource/bodoni-moda/400.css';
+@import '@fontsource/bodoni-moda/500.css';
+@import '@fontsource/bodoni-moda/700.css';
+@import '@fontsource/jetbrains-mono/400.css';
+@import '@fontsource/jetbrains-mono/500.css';
+@import '@fontsource/jetbrains-mono/700.css';
+@import '@fontsource-variable/inter';
+
+:root {
+  /* --- Ground ---------------------------------------------------------- */
+  --void: #0a0908;          /* page */
+  --surface: #100e0c;       /* panel */
+  --surface-raised: #17141140;
+  --surface-solid: #171411;
+  --surface-hover: #1e1a16;
+
+  /* --- Rules ----------------------------------------------------------- */
+  --rule: #262019;
+  --rule-strong: #3a3128;
+  --rule-accent: #4a3b24;
+
+  /* --- Ink ------------------------------------------------------------- */
+  --bone: #e9e3d5;          /* primary text — warm, never pure white */
+  --bone-dim: #9a9082;      /* secondary */
+  --bone-faint: #6a6157;    /* tertiary, axis labels */
+  --bone-ghost: #453f38;    /* disabled */
+
+  /* --- Accents (sparingly) --------------------------------------------- */
+  --gold: #c9a227;
+  --gold-dim: #8f7320;
+  --gold-wash: #c9a2271a;
+  --crimson: #a32e28;
+  --crimson-bright: #c94a42;
+  --crimson-wash: #a32e281a;
+  --bronze: #8c6239;
+  --verdigris: #4f8f7d;     /* gains — aged copper, deliberately not acid */
+  --verdigris-bright: #6fb39e;
+  --verdigris-wash: #4f8f7d1a;
+
+  /* --- Semantic -------------------------------------------------------- */
+  --profit: var(--verdigris);
+  --loss: var(--crimson-bright);
+  --alert-error: var(--crimson-bright);
+  --alert-warn: var(--gold);
+  --alert-info: var(--bone-faint);
+
+  /* --- Type ------------------------------------------------------------ */
+  --font-display: 'Bodoni Moda', 'Bodoni MT', Didot, Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-body: 'Inter Variable', Inter, system-ui, sans-serif;
+
+  --t-display: 2.75rem;
+  --t-h1: 1.75rem;
+  --t-h2: 1.125rem;
+  --t-h3: 0.9375rem;
+  --t-body: 0.875rem;
+  --t-data: 0.8125rem;
+  --t-label: 0.6875rem;
+  --t-micro: 0.625rem;
+
+  /* Terminal labels are tracked out; this is a token, not an ad hoc value. */
+  --track-label: 0.16em;
+  --track-display: -0.02em;
+
+  /* --- Space (4px base) ------------------------------------------------ */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+
+  /* --- Motion ---------------------------------------------------------- */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-sharp: cubic-bezier(0.9, 0, 0.1, 1);
+  --fast: 120ms;
+  --mid: 260ms;
+  --slow: 520ms;
+
+  /* --- Structure ------------------------------------------------------- */
+  --rail: 208px;
+  --strip: 40px;
+
+  /* --- Backdrop grid ---------------------------------------------------- */
+  /* Warm-tinted rather than neutral grey: a cold grid over warm near-black
+     reads as a mismatch. Both alphas are deliberately below the threshold
+     where the lines resolve individually — the grid should register as
+     structure, not as a pattern competing with the data. */
+  --grid-minor: rgba(233, 227, 213, 0.034);
+  --grid-major: rgba(233, 227, 213, 0.068);
+  --grid-cell: 32px;   /* = --s6, so the grid agrees with the spacing scale */
+  --grid-block: 160px; /* every fifth line, for hierarchy */
+}
+
+/* --------------------------------------------------------------------------
+   Reset
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  border-radius: 0; /* sharp edges are a rule here, not a default */
+}
+
+* {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: var(--void);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: var(--t-data);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Backdrop grid.
+   Sits *behind* content (z-index: -1) rather than over it, so every panel
+   reads as resting on a ruled field instead of having a texture laid across
+   it. Fixed, so it stays put while the page scrolls — the content moves
+   against the grid, which is what makes the layout feel anchored.
+   The radial mask fades it toward the edges: the field is brightest where
+   the work is and dissolves at the margins, which is what gives the page a
+   sense of being contained rather than running off the screen. */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(var(--grid-major) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
+    linear-gradient(var(--grid-minor) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-minor) 1px, transparent 1px);
+  background-size:
+    var(--grid-block) var(--grid-block),
+    var(--grid-block) var(--grid-block),
+    var(--grid-cell) var(--grid-cell),
+    var(--grid-cell) var(--grid-cell);
+  -webkit-mask-image: radial-gradient(
+    ellipse 115% 95% at 50% 42%,
+    #000 22%,
+    transparent 88%
+  );
+  mask-image: radial-gradient(ellipse 115% 95% at 50% 42%, #000 22%, transparent 88%);
+}
+
+/* A faint scan texture over the top. Non-interactive and very low contrast —
+   it should register as atmosphere, not as a visible pattern. */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 100;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.012) 0px,
+    rgba(255, 255, 255, 0.012) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--void);
+}
+
+/* --------------------------------------------------------------------------
+   Scrollbars — thin and in-palette
+   -------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--void);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule-strong);
+  border: 3px solid var(--void);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--bronze);
+}
+
+/* --------------------------------------------------------------------------
+   Typographic primitives
+   -------------------------------------------------------------------------- */
+
+.display {
+  font-family: var(--font-display);
+  font-size: var(--t-display);
+  font-weight: 700;
+  letter-spacing: var(--track-display);
+  line-height: 1.02;
+}
+
+.h1 {
+  font-family: var(--font-display);
+  font-size: var(--t-h1);
+  font-weight: 500;
+  letter-spacing: var(--track-display);
+  line-height: 1.15;
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-size: var(--t-h2);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+/* The terminal register: tracked-out uppercase mono. Used for every section
+   label and column head in the app. */
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  font-weight: 500;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  color: var(--bone-faint);
+}
+
+.label-gold {
+  composes: label;
+  color: var(--gold-dim);
+}
+
+.prose {
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: 1.62;
+  color: var(--bone-dim);
+}
+
+.prose strong {
+  color: var(--bone);
+  font-weight: 600;
+}
+
+.num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+}
+
+.pos { color: var(--profit); }
+.neg { color: var(--loss); }
+
+/* --------------------------------------------------------------------------
+   Surfaces
+   -------------------------------------------------------------------------- */
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-bottom: 1px solid var(--rule);
+  background: linear-gradient(180deg, #ffffff05, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   Controls
+   -------------------------------------------------------------------------- */
+
+.btn {
+  font-family: var(--font-mono);
+  font-size: var(--t-label);
+  font-weight: 500;
+  letter-spacing: var(--track-label);
+  text-transform: uppercase;
+  padding: var(--s3) var(--s5);
+  border: 1px solid var(--rule-strong);
+  color: var(--bone-dim);
+  background: var(--surface-solid);
+  transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease),
+    background var(--fast) var(--ease);
+}
+
+.btn:hover:not(:disabled) {
+  color: var(--bone);
+  border-color: var(--bronze);
+  background: var(--surface-hover);
+}
+
+.btn:disabled {
+  color: var(--bone-ghost);
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  color: var(--gold);
+  border-color: var(--gold-dim);
+  background: var(--gold-wash);
+}
+
+.btn-primary:hover:not(:disabled) {
+  color: var(--void);
+  background: var(--gold);
+  border-color: var(--gold);
+}
+
+.field {
+  width: 100%;
+  padding: var(--s2) var(--s3);
+  background: var(--void);
+  border: 1px solid var(--rule);
+  color: var(--bone);
+  font-family: var(--font-mono);
+  font-size: var(--t-data);
+  transition: border-color var(--fast) var(--ease);
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--bronze);
+}
+
+/* Visible keyboard focus everywhere, without doubling up on mouse focus. */
+:focus-visible {
+  outline: 1px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   Motion
+   -------------------------------------------------------------------------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sweep {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes blink {
+  0%, 45% { opacity: 1; }
+  50%, 95% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes pulse-rule {
+  0%, 100% { border-color: var(--rule); }
+  50% { border-color: var(--bronze); }
+}
+
+.rise {
+  animation: rise var(--mid) var(--ease) both;
+}
+
+.fade {
+  animation: fade var(--mid) var(--ease) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
